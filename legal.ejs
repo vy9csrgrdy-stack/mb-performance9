@@ -1,17 +1,24 @@
 <%- include('header') %><section class="sec"><div class="wrap narrow legal"><h1 class="h1"><%= title %></h1>
-<div class="flash err">OSNUTEK: besedilo pred objavo obvezno preglejte z odvetnikom/pravnim svetovalcem in dopolnite označene podatke.</div>
-<p>Upravljavec: <%= cfg.company.name %>, <%= cfg.company.address %>, <%= cfg.company.taxId %>. Kontakt: <%= cfg.email %>, <%= cfg.phone %>.</p>
+<% if (!cfg.legalReady) { %><div class="flash err">Podatki podjetja še niso vpisani (datoteka config.js). Pred objavo jih dopolnite in besedilo pokažite pravniku.</div><% } %>
+<p class="mut small">Ponudnik in upravljavec: <%= cfg.company.name %>, <%= cfg.company.address %><%= cfg.company.taxId ? ', ' + cfg.company.taxId : '' %>. E-pošta: <%= cfg.email %>, telefon: <%= cfg.phone %>.</p>
 <% if (page === 'zasebnost') { %>
-<h3>Katere podatke zbiramo</h3><p>Ime, e-naslov, geslo (shranjeno samo kot zgoščena vrednost), odgovore v vprašalniku (vključno s podatki o telesni pripravljenosti, zdravstvenih omejitvah in alergijah, ki so posebna vrsta osebnih podatkov), tedenske povratne informacije, podatke o naročilih in sporočila iz kontaktnega obrazca.</p>
-<h3>Nameni in pravne podlage</h3><p>Izvedba pogodbe (priprava načrta, naročilo), izrecno soglasje (podatki o zdravju), zakonska obveznost (računovodstvo), odgovor na vaše povpraševanje.</p>
-<h3>Obdelovalci</h3><p>Stripe (kartična plačila), ponudnik Flik plačil [DOPOLNITE], ponudnik gostovanja (Render) [DOPOLNITE lokacijo strežnikov], ponudnik e-pošte [DOPOLNITE].</p>
-<h3>Hramba</h3><p>Podatke računa in vprašalnika hranimo do izbrisa računa; podatke o naročilih za obdobje, ki ga zahteva zakon [DOPOLNITE].</p>
-<h3>Vaše pravice</h3><p>Dostop, popravek, izbris (v razdelku Moj profil), omejitev, prenosljivost, ugovor in preklic soglasja. Pritožbo lahko vložite pri Informacijskem pooblaščencu RS.</p>
+<h3>1. Katere podatke zbiramo</h3><p>Ime in priimek, e-naslov, geslo (shranjeno samo kot zgoščena vrednost), odgovore v vprašalniku (starost, višina, teža, cilji, izkušnje, omejitve pri vadbi, prehranske preference, alergije in intolerance), tedenske povratne informacije, podatke o naročilih in plačilih ter sporočila iz kontaktnega obrazca. Podatki o zdravju (omejitve, alergije) so posebna vrsta osebnih podatkov.</p>
+<h3>2. Nameni in pravne podlage</h3><p>Izvedba pogodbe (priprava načrtov in izvedba naročila); izrecno soglasje (podatki o zdravju, ki ga dajete ob prvem izpolnjevanju vprašalnika); zakonska obveznost (računovodske evidence); odgovor na vaše povpraševanje. Podatkov ne uporabljamo za neposredno trženje in jih ne prodajamo.</p>
+<h3>3. Komu podatke zaupamo</h3><p>Ponudnik gostovanja Render (strežniki in podatkovna baza), Google (pošiljanje e-pošte), vaša banka in ponudnik Flik plačil (pri plačilu, kjer mi vidimo le znesek, referenco in čas plačila). Z izvajalci imamo ali sklepamo pogodbe o obdelavi podatkov.</p>
+<h3>4. Hramba</h3><p>Račun, vprašalnik, povratne informacije in načrte hranimo do izbrisa računa. Podatke o naročilih in plačilih hranimo v zakonsko predpisanih rokih, brez povezave z vašim osebnim profilom, če račun izbrišete.</p>
+<h3>5. Vaše pravice</h3><p>Zahtevate lahko dostop do podatkov, popravek, izbris, omejitev obdelave, prenosljivost ali ugovarjate obdelavi. Soglasje lahko kadarkoli prekličete. Račun in osebne podatke izbrišete v razdelku Moj profil, ali nam pišite na <%= cfg.email %>. Pritožbo lahko vložite pri Informacijskem pooblaščencu Republike Slovenije.</p>
+<h3>6. Varnost</h3><p>Povezava je šifrirana, gesla so zgoščena, do administracije imajo dostop samo pooblaščene osebe. Podatki ene stranke niso vidni drugim.</p>
 <% } else if (page === 'pogoji') { %>
-<h3>Storitev</h3><p>MB Performance ponuja digitalne trening programe in prehranske načrte, pripravljene na podlagi vprašalnika. Načrti so splošne narave in ne nadomeščajo zdravniškega nasveta.</p>
-<h3>Cene in plačilo</h3><p>Cene so prikazane na strani paketov v EUR [DOPOLNITE: DDV status]. Plačilo je mogoče s karticami Visa in Mastercard ter, ko bo aktivirano, s Flikom. Dostop do načrta se odpre po potrjenem plačilu in objavi načrta.</p>
-<h3>Odstop od pogodbe in vračila</h3><p>[DOPOLNITE: pravila o odstopu in vračilih za digitalno vsebino, ki se pripravi individualno – pravna presoja je obvezna.]</p>
-<h3>Odgovornost</h3><p>Vadbo izvajate na lastno odgovornost. Ob zdravstvenih težavah se pred začetkom posvetujte z zdravnikom. [DOPOLNITE]</p>
+<h3>1. Storitev</h3><p>Ponujamo digitalne trening programe in prehranske načrte, ki jih trener pripravi na podlagi vašega vprašalnika. Načrti so splošne narave in ne nadomeščajo zdravniškega ali dietetičnega nasveta. Pred začetkom vadbe ali spremembo prehrane se ob zdravstvenih težavah posvetujte z zdravnikom.</p>
+<h3>2. Cene in DDV</h3><p>Cene so v evrih in so prikazane pri vsakem paketu. <%= cfg.company.vat %></p>
+<h3>3. Plačilo</h3><p>Plačilo poteka s Flikom na telefonsko številko <%= cfg.flikPhone %>. Po oddaji naročila prejmete točen znesek in referenčno kodo. Naročilo se odpre, ko trener plačilo ročno potrdi. Do potrditve je naročilo v stanju »Čaka na plačilo«.</p>
+<h3>4. Izvedba</h3><p>Načrt pripravimo in objavimo v vašem računu po potrjenem plačilu in izpolnjenem vprašalniku. Če načrta ne prejmete v 7 delovnih dneh po potrjenem plačilu, vam vrnemo celoten znesek.</p>
+<h3>5. Odstop od pogodbe</h3><p>Pred oddajo naročila izrecno zahtevate takojšnjo izvedbo storitve in potrdite, da po popolni izpolnitvi pogodbe izgubite pravico do odstopa. Če storitev še ni izpolnjena, lahko od pogodbe odstopite brez navedbe razloga v 14 dneh, tako da nam pišete na <%= cfg.email %>. V tem primeru vrnemo plačilo, zmanjšano sorazmerno za že opravljeno delo.</p>
+<h3>6. Vračila</h3><p>Vračila izvedemo s Flikom na račun, s katerega je bilo plačilo poslano, v 14 dneh od priznane zahteve.</p>
+<h3>7. Reklamacije</h3><p>Če ste s storitvijo neupravičeno nezadovoljni ali ste opazili napako, nam pišite na <%= cfg.email %>. Na reklamacijo odgovorimo v roku, ki ga določa zakon.</p>
+<h3>8. Odgovornost</h3><p>Vadbo izvajate na lastno odgovornost. Ob bolečini, vrtoglavici ali slabem počutju vadbo prekinite in poiščite zdravniško pomoč. Podatke v vprašalniku podajate resnično in popolno, zlasti omejitve pri vadbi in alergije.</p>
+<h3>9. Uporabniški račun</h3><p>Za varnost gesla skrbite sami. Račun lahko kadarkoli izbrišete v razdelku Moj profil.</p>
+<h3>10. Veljavno pravo</h3><p>Za pogodbo velja pravo Republike Slovenije.</p>
 <% } else { %>
-<p>Stran uporablja samo nujne piškotke: piškotek seje za prijavo in zaščito pred zlorabo. Ti piškotki ne zahtevajo soglasja. Piškotkov za analitiko ali oglaševanje ne uporabljamo. Če jih dodate, je potreben ustrezen obrazec za soglasje.</p>
+<p>Stran uporablja samo nujne piškotke: piškotek seje za prijavo in zaščito pred zlorabo. Ti ne zahtevajo soglasja. Piškotkov za analitiko ali oglaševanje ne uporabljamo. Če jih boste dodali, je potreben obrazec za soglasje.</p>
 <% } %></div></section><%- include('footer') %>

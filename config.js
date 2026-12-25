@@ -13,5 +13,7 @@ module.exports = {
   flikPhone: '040 577 400',
   qualifications: ['UEFA Fitness B', 'UEFA C', 'AFP Personal Trainer'],
   // Podatki upravljavca za pravne strani – DOPOLNITE
-  company: { name: '[DOPOLNITE: polno ime podjetja / s.p.]', address: '[DOPOLNITE: naslov]', taxId: '[DOPOLNITE: davčna / matična številka]' },
+  company: { vat: 'Cene so končne in vsebujejo vse davke, kjer so ti obračunani.', name: 'MB Performance (Miha Breznik)', address: 'Kidričeva cesta 14, 4000 Kranj', taxId: '' },
 };
+
+module.exports.legalReady = !JSON.stringify(module.exports.company).includes('[DOPOLNITE');

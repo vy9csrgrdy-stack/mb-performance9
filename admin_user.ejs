@@ -1,0 +1,10 @@
+<%- include('header') %><section class="sec"><div class="wrap"><a href="/admin/uporabniki">← Nazaj</a><h1 class="h1"><%= u.name %></h1><p><%= u.email %></p>
+<a class="btn sm" href="/admin/nacrti/nov?user=<%= u.id %>">Dodaj načrt stranki</a>
+<div class="box"><h3>Vprašalnik</h3><% if (q) { questions.forEach(s => { %><h4><%= s.title %></h4><% s.fields.forEach(f => { %><p><b><%= f.label %>:</b> <%= q.data[f.name] || '–' %></p><% }) }) } else { %><p class="mut">Ni izpolnjen.</p><% } %></div>
+<div class="box"><h3>Naročila</h3><% orders.forEach(o => { %><p>#<%= o.id %> · <%= o.product_name %> · <%= eur(o.amount_cents) %> · <span class="st <%= o.status %>"><%= o.status %></span></p><% }) %></div>
+<div class="box"><h3>Načrti</h3><% plans.forEach(p => { %><p><a href="/admin/nacrti/<%= p.id %>"><%= p.title %></a> (<%= p.approved ? 'objavljen' : 'osnutek' %>)</p><% }) %></div>
+<div class="box"><h3>Povratne informacije</h3><% fb.forEach(f => { %><p class="pre"><b><%= f.created_at.toLocaleDateString('sl-SI') %></b> – zahtevnost <%= f.data.difficulty %>/5, opravljeno: <%= f.data.completed %>
+Počutje: <%= f.data.feeling %>
+Sprememba: <%= f.data.change %>
+Vaje: <%= f.data.exercises %>
+Obroki: <%= f.data.meals %></p><hr><% }) %></div></div></section><%- include('footer') %>

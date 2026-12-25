@@ -1,0 +1,20 @@
+<%- include('header') %><section class="sec"><div class="wrap"><h1 class="h1">Pozdravljeni, <%= user.name %></h1>
+<% const labels = { pending: 'Čaka na plačilo', paid: 'Plačano', failed: 'Neuspešno', refunded: 'Vrnjeno' }; const paid = orders.some(o => o.status === 'paid'); %>
+<% if (!hasQ) { %><div class="flash err">Izpolnite <a href="/vprasalnik">vprašalnik</a>, da lahko pripravimo načrt.</div><% } %>
+<div class="grid g2">
+<div class="box"><h3>Moji načrti</h3>
+<% if (plans.length) { %><ul class="list"><% plans.forEach(p => { %><li><a href="/racun/nacrt/<%= p.id %>"><%= p.title %></a> <span class="mut small">(<%= p.type === 'training' ? 'trening' : 'prehrana' %>)</span></li><% }) %></ul>
+<% } else if (paid) { %><p class="mut">Vaš načrt je v pripravi. Objavljen bo, ko ga pregleda trener.</p><% } else { %><p class="mut">Načrtov še nimate. <a href="/paketi">Oglejte si pakete</a>.</p><% } %></div>
+<div class="box"><h3>Tedenski urnik</h3>
+<% const sch = plans.filter(p => p.schedule); if (sch.length) { sch.forEach(p => { %><p class="pre"><%= p.schedule %></p><% }) } else { %><p class="mut">Urnik se prikaže, ko je načrt objavljen.</p><% } %></div>
+</div>
+<div class="box"><h3>Naročila in plačila</h3>
+<% if (orders.length) { %><div class="tw"><table><tr><th>#</th><th>Paket</th><th>Znesek</th><th>Plačilo</th><th>Status plačila</th><th>Datum</th></tr>
+<% orders.forEach(o => { %><tr><td><%= o.id %></td><td><%= o.product_name %></td><td><%= eur(o.amount_cents) %></td><td><%= o.provider === 'card' ? 'Kartica' : 'Flik' %></td><td><span class="st <%= o.status %>"><%= labels[o.status] %></span><% if (o.provider === 'flik_phone' && o.status === 'pending') { %> <a href="/placilo/flik?order=<%= o.id %>">navodila</a><% } %></td><td><%= o.created_at.toLocaleDateString('sl-SI') %></td></tr><% }) %></table></div>
+<% } else { %><p class="mut">Zgodovina naročil je prazna.</p><% } %></div>
+<div class="box"><h3>Pregled napredka</h3>
+<% if (paid) { %><p><a class="btn sm" href="/racun/povratna">Pošlji tedensko povratno informacijo</a></p><% } %>
+<% if (feedback.length) { %><div class="tw"><table><tr><th>Datum</th><th>Zahtevnost</th><th>Opravljeni treningi</th><th>Počutje</th></tr>
+<% feedback.forEach(f => { %><tr><td><%= f.created_at.toLocaleDateString('sl-SI') %></td><td><%= f.data.difficulty %>/5</td><td><%= f.data.completed %></td><td><%= f.data.feeling %></td></tr><% }) %></table></div>
+<% } else { %><p class="mut">Ni še povratnih informacij.</p><% } %></div>
+<p><a href="/vprasalnik">Uredi vprašalnik</a> · <a href="/profil">Moj profil</a></p></div></section><%- include('footer') %>

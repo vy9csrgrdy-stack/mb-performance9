@@ -1,0 +1,6 @@
+<%- include('header') %><section class="sec"><div class="wrap narrow"><h1 class="h1">Prijava</h1>
+<form method="post" class="form"><input type="hidden" name="_csrf" value="<%= csrf %>">
+<label>E-naslov<input type="email" name="email" required autocomplete="email"></label>
+<label>Geslo<input type="password" name="password" required autocomplete="current-password"></label>
+<button class="btn">Prijava</button></form>
+<p><a href="/pozabljeno-geslo">Pozabljeno geslo?</a> · <a href="/registracija">Nimate računa?</a></p></div></section><%- include('footer') %>

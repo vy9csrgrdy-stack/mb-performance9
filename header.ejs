@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="sl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= title %><%= title === cfg.brand ? '' : ' – ' + cfg.brand %></title>
+<meta name="description" content="MB Performance – osebni trening programi in prehranski načrti, prilagojeni vašim ciljem.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+</head><body>
+<header class="nav"><div class="wrap navin">
+  <a class="logo" href="/">MB<span>PERFORMANCE</span></a>
+  <input type="checkbox" id="mt" class="mt"><label for="mt" class="burger" aria-label="Meni">☰</label>
+  <nav class="links">
+    <a href="/#programi">Programi</a><a href="/paketi">Paketi</a><a href="/#trener">O trenerju</a><a href="/#faq">FAQ</a><a href="/kontakt">Kontakt</a>
+    <% if (user) { %>
+      <% if (user.role === 'admin') { %><a href="/admin">Administracija</a><% } else { %><a href="/racun">Moj račun</a><% } %>
+      <form method="post" action="/odjava" class="inl"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="lnk">Odjava</button></form>
+    <% } else { %><a href="/prijava">Prijava</a><a class="btn sm" href="/registracija">Začni zdaj</a><% } %>
+  </nav></div></header>
+<main>
+<% if (flash) { %><div class="wrap"><div class="flash <%= flash.type %>"><%= flash.msg %></div></div><% } %>

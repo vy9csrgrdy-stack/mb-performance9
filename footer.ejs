@@ -1,0 +1,9 @@
+</main>
+<footer class="foot"><div class="wrap fgrid">
+  <div><div class="logo">MB<span>PERFORMANCE</span></div><p class="mut"><%= cfg.slogan %></p></div>
+  <div><h4>Kontakt</h4><p><a href="tel:<%= cfg.phone.replace(/\s/g,'') %>"><%= cfg.phone %></a><br><a href="mailto:<%= cfg.email %>"><%= cfg.email %></a></p>
+    <p><% cfg.socials.forEach(s => { %><% if (s.url) { %><a href="<%= s.url %>" target="_blank" rel="noopener"><%= s.label %></a><% } else { %><span><%= s.label %></span><% } %><br><% }) %></p></div>
+  <div><h4>Pravno</h4><p><a href="/zasebnost">Politika zasebnosti</a><br><a href="/pogoji">Pogoji poslovanja</a><br><a href="/piskotki">Piškotki</a></p></div>
+</div><div class="wrap mut small">© <%= new Date().getFullYear() %> MB Performance. Vse pravice pridržane.</div></footer>
+<div id="ck" class="ck" hidden><span>Stran uporablja samo nujne piškotke (prijava in varnost). <a href="/piskotki">Več</a></span><button class="btn sm" id="ckok">V redu</button></div>
+</body></html>

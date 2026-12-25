@@ -1,0 +1,3 @@
+<%- include('header') %><section class="sec"><div class="wrap narrow"><h1 class="h1">Novo geslo</h1>
+<form method="post" class="form"><input type="hidden" name="_csrf" value="<%= csrf %>">
+<label>Novo geslo (vsaj 10 znakov)<input type="password" name="password" required minlength="10" autocomplete="new-password"></label><button class="btn">Shrani</button></form></div></section><%- include('footer') %>

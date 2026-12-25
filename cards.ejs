@@ -1,0 +1,15 @@
+<% const groups = [['nutrition','Prehranski načrti'],['training','Trening programi'],['bundle','Kombinirani tedenski paketi']]; %>
+<% groups.forEach(([cat, label]) => { const list = products.filter(p => p.category === cat); if (!list.length) return; %>
+<h3 class="gh"><%= label %></h3>
+<div class="grid <%= cat === 'training' ? 'g4' : 'g3' %>">
+<% list.forEach(p => { const feats = p.features || []; %>
+  <div class="card <%= p.featured ? 'feat' : '' %>">
+    <% if (p.featured) { %><div class="badge">Priporočeno</div><% } %>
+    <h4><%= p.name %></h4>
+    <div class="price"><%= eur(p.price_cents) %></div>
+    <% if (cat === 'bundle') { %><div class="mut small">na teden</div><% } %>
+    <ul><% feats.forEach(f => { %><li><%= f %></li><% }) %></ul>
+    <a class="btn <%= p.featured ? '' : 'ghost' %>" href="/naroci/<%= p.code %>">Naroči</a>
+  </div>
+<% }) %></div>
+<% }) %>

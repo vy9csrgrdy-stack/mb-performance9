@@ -1,0 +1,16 @@
+<%- include('header') %><section class="sec"><div class="wrap narrow"><h1 class="h1">Vprašalnik</h1>
+<p class="mut">Podatke uporabimo samo za pripravo vašega načrta. Obvezna polja so označena z *.</p>
+<form method="post" class="form stepper" id="qf"><input type="hidden" name="_csrf" value="<%= csrf %>">
+<% questions.forEach((s, i) => { %><fieldset class="stp" data-step="<%= i %>"><legend><%= i + 1 %>. <%= s.title %></legend>
+<% s.fields.forEach(f => { const v = data[f.name] || ''; %>
+<label><%= f.label %><%= f.required ? ' *' : '' %>
+<% if (f.type === 'select') { %><select name="<%= f.name %>" <%= f.required ? 'required' : '' %>><option value="">– izberite –</option><% f.options.forEach(o => { %><option <%= v === o ? 'selected' : '' %>><%= o %></option><% }) %></select>
+<% } else if (f.type === 'textarea') { %><textarea name="<%= f.name %>" rows="3" maxlength="1000"><%= v %></textarea>
+<% } else { %><input type="<%= f.type %>" name="<%= f.name %>" value="<%= v %>" <%= f.required ? 'required' : '' %> <%= f.min != null ? `min=${f.min} max=${f.max}` : '' %> maxlength="200"><% } %></label>
+<% }) %></fieldset><% }) %>
+<fieldset class="stp" data-step="<%= questions.length %>"><legend><%= questions.length + 1 %>. Soglasje</legend>
+<% if (!hasConsent) { %><label class="chk"><input type="checkbox" name="health_consent" required> Izrecno soglašam z obdelavo podatkov o telesni pripravljenosti, zdravstvenih omejitvah in alergijah za pripravo osebnega načrta. Soglasje lahko kadarkoli prekličem z izbrisom računa. <a href="/zasebnost" target="_blank">Več</a></label>
+<% } else { %><p class="mut">Soglasje ste že podali.</p><% } %>
+<button class="btn">Shrani vprašalnik</button></fieldset>
+<div class="row nav2"><button type="button" class="btn ghost" id="prev">Nazaj</button><button type="button" class="btn" id="next">Naprej</button></div>
+</form></div></section><%- include('footer') %>

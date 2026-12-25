@@ -1,0 +1,43 @@
+<%- include('header') %>
+<section class="hero"><div class="wrap">
+  <div class="hgrid">
+    <div>
+      <p class="kicker">Treningi · Prehrana · Napredek</p>
+      <h1>MB <span>Performance</span></h1>
+      <p class="slogan"><%= cfg.slogan %></p>
+      <p class="lead">Trening programi in prehranski načrti, narejeni po vaših ciljih, izkušnjah in urniku. Vsak teden jih prilagodimo.</p>
+      <div class="row"><a class="btn" href="/registracija">Začni zdaj</a><a class="btn ghost" href="/paketi">Oglej si pakete</a></div>
+    </div>
+    <figure class="hphoto"><img src="/trener.jpg" alt="Trener Miha Breznik med tekom" width="894" height="1118"><figcaption>Miha Breznik</figcaption></figure>
+  </div>
+  <div class="facts"><div>1–7 treningov na teden<span>za dom, fitnes ali zunaj</span></div><div>7-dnevni prehranski načrt<span>s količinami in nakupovalnim seznamom</span></div><div>Tedenska povratna informacija<span>načrt se sproti popravi</span></div></div>
+</div></section>
+<section class="sec" id="programi"><div class="wrap">
+  <div class="shead"><i>01</i><h2>Kaj dobite</h2></div>
+  <div class="cols">
+    <div><h3>Trening</h3><p>Vaje, serije, ponovitve in odmori. Prilagojeno opremi, ki jo imate, in času, ki ga imate.</p></div>
+    <div><h3>Prehrana</h3><p>Obroki, sestavine in količine, z upoštevanjem alergij, intolerance in živil, ki jih ne marate.</p></div>
+    <div><h3>Paketi</h3><p>START, PERFORMANCE in ELITE: trening in prehrana skupaj, z nakupovalnim seznamom in tedenskim pregledom.</p></div>
+  </div></div></section>
+<section class="sec alt"><div class="wrap">
+  <div class="shead"><i>02</i><h2>Kako poteka</h2></div>
+  <div class="rows">
+    <div class="r"><b>1</b><p>Registrirate se in izpolnite vprašalnik: cilji, izkušnje, urnik, prehranske preference.</p></div>
+    <div class="r"><b>2</b><p>Izberete paket in plačate s kartico ali s Flikom.</p></div>
+    <div class="r"><b>3</b><p>Trener pripravi načrt in ga objavi v vašem računu.</p></div>
+    <div class="r"><b>4</b><p>Vsak teden oddate povratno informacijo, načrt pa se posodobi.</p></div>
+  </div></div></section>
+<section class="sec" id="paketi"><div class="wrap"><div class="shead"><i>03</i><h2>Paketi in cene</h2></div><%- include('cards', { products }) %></div></section>
+<section class="sec alt" id="trener"><div class="wrap two">
+  <div><p class="kicker">Trener</p><h2>Miha Breznik</h2><ul class="qual"><% cfg.qualifications.forEach(q => { %><li><%= q %></li><% }) %></ul>
+    <p><a href="tel:<%= cfg.phone.replace(/\s/g,'') %>"><%= cfg.phone %></a><br><a href="mailto:<%= cfg.email %>"><%= cfg.email %></a></p></div>
+  <div id="faq"><p class="kicker">Vprašanja</p><h2>Pogosto</h2>
+    <details><summary>Kdaj dobim načrt?</summary><p>Po plačilu in izpolnjenem vprašalniku trener pripravi načrt in ga objavi v vašem računu.</p></details>
+    <details><summary>Kako lahko plačam?</summary><p>S kartico Visa ali Mastercard ali s Flikom na številko <%= cfg.flikPhone %>. Pri Fliku plačilo potrdi trener ročno.</p></details>
+    <details><summary>Ali lahko spremenim odgovore?</summary><p>Da, kadarkoli v svojem računu.</p></details>
+    <details><summary>So načrti primerni za vsakogar?</summary><p>Načrti so splošne narave in ne nadomeščajo zdravniškega nasveta. Ob zdravstvenih težavah se posvetujte z zdravnikom.</p></details>
+    <details><summary>Kako izbrišem podatke?</summary><p>V razdelku Moj profil lahko izbrišete račun in osebne podatke.</p></details>
+  </div>
+</div></section>
+<section class="sec"><div class="wrap narrow ctr"><h2>Začnite danes</h2><p class="mut">Vprašanja? <a href="/kontakt">Pišite nam</a> ali pokličite <a href="tel:<%= cfg.phone.replace(/\s/g,'') %>"><%= cfg.phone %></a>.</p><a class="btn" href="/registracija">Ustvari račun</a></div></section>
+<%- include('footer') %>

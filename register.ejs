@@ -1,0 +1,8 @@
+<%- include('header') %><section class="sec"><div class="wrap narrow"><h1 class="h1">Registracija</h1>
+<form method="post" class="form"><input type="hidden" name="_csrf" value="<%= csrf %>">
+<label>Ime in priimek<input name="name" required maxlength="100" autocomplete="name"></label>
+<label>E-naslov<input type="email" name="email" required autocomplete="email"></label>
+<label>Geslo (vsaj 10 znakov)<input type="password" name="password" required minlength="10" autocomplete="new-password"></label>
+<label class="chk"><input type="checkbox" name="consent" required> Sprejemam <a href="/pogoji" target="_blank">pogoje poslovanja</a> in sem seznanjen/a s <a href="/zasebnost" target="_blank">politiko zasebnosti</a>.</label>
+<button class="btn">Ustvari račun</button></form>
+<p>Že imate račun? <a href="/prijava">Prijava</a></p></div></section><%- include('footer') %>

@@ -1,0 +1,9 @@
+<%- include('header') %><section class="sec"><div class="wrap narrow"><p class="kicker">Plačilo s Flikom</p><h1 class="h1">Pošljite Flik</h1>
+<p>Naročilo št. <b><%= o.id %></b>: <%= o.product_name %>.</p>
+<div class="slab">
+<p class="mut small">Znesek</p><p class="big"><%= eur(o.amount_cents) %></p>
+<p class="mut small">Na številko</p><p class="big"><%= cfg.flikPhone %></p>
+<p class="mut small">Sporočilo / namen</p><p class="big"><%= o.provider_ref %></p></div>
+<ol class="steps"><li>V svoji bančni aplikaciji odprite Flik in izberite plačilo na telefonsko številko.</li><li>Vnesite zgornjo številko in <b>točen znesek</b>.</li><li>Če aplikacija omogoča sporočilo, vpišite <b><%= o.provider_ref %></b>.</li><li>Ko trener prejem potrdi, se naročilo v vašem računu spremeni v »Plačano« in načrt se pripravi.</li></ol>
+<p class="mut small">Naročilo se ne odklene samodejno. Potrdi ga trener ročno, ko vidi prejeto plačilo.</p>
+<a class="btn" href="/racun">Moj račun</a></div></section><%- include('footer') %>

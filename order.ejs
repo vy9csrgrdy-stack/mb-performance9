@@ -1,0 +1,8 @@
+<%- include('header') %><section class="sec"><div class="wrap narrow"><h1 class="h1">Naročilo</h1>
+<div class="box"><h3><%= p.name %></h3><div class="price"><%= eur(p.price_cents) %></div><ul><% (p.features||[]).forEach(f => { %><li><%= f %></li><% }) %></ul></div>
+<form method="post" class="form"><input type="hidden" name="_csrf" value="<%= csrf %>"><h3>Način plačila</h3>
+<label class="pm <%= cardOk ? '' : 'off' %>"><input type="radio" name="method" value="card" <%= cardOk ? 'required' : 'disabled' %>> Kartica (Visa, Mastercard) <%= cardOk ? '' : '– še ni na voljo' %></label>
+<label class="pm"><input type="radio" name="method" value="flik_phone" required> Flik na številko <%= cfg.flikPhone %> <span class="mut small">(trener plačilo potrdi ročno)</span></label>
+<label class="pm <%= flikOk ? '' : 'off' %>"><input type="radio" name="method" value="flik" <%= flikOk ? '' : 'disabled' %>> Flik (spletno plačilo) <%= flikOk ? '' : '– kmalu' %></label>
+<label class="chk"><input type="checkbox" name="terms" required> Sprejemam <a href="/pogoji" target="_blank">pogoje poslovanja</a>. Razumem, da gre za digitalno vsebino, ki se pripravi individualno.</label>
+<button class="btn">Nadaljuj na plačilo</button></form></div></section><%- include('footer') %>

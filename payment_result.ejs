@@ -1,0 +1,5 @@
+<%- include('header') %><section class="sec"><div class="wrap narrow ctr">
+<% if (ok && o && o.status === 'paid') { %><h1 class="h1">Plačilo je potrjeno</h1><p>Hvala! Načrt pripravimo in objavimo v vašem računu.</p>
+<% } else if (ok) { %><h1 class="h1">Čakamo na potrditev plačila</h1><p>Plačilo še ni potrjeno. Dostop se odpre šele, ko plačilo potrdi ponudnik. Osvežite stran čez nekaj trenutkov ali preverite status v računu.</p>
+<% } else { %><h1 class="h1">Plačilo preklicano</h1><p>Plačilo ni bilo izvedeno.</p><% } %>
+<a class="btn" href="/racun">Moj račun</a></div></section><%- include('footer') %>

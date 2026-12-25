@@ -1,0 +1,10 @@
+<%- include('header') %><section class="sec"><div class="wrap narrow"><h1 class="h1">Moj profil</h1>
+<form method="post" class="form"><input type="hidden" name="_csrf" value="<%= csrf %>">
+<label>Ime in priimek<input name="name" required value="<%= user.name %>"></label>
+<label>E-naslov<input type="email" name="email" required value="<%= user.email %>"></label>
+<label>Novo geslo (pustite prazno, če ga ne spreminjate)<input type="password" name="password" minlength="10" autocomplete="new-password"></label>
+<button class="btn">Shrani</button></form>
+<p><a href="/vprasalnik">Uredi vprašalnik</a></p>
+<h3>Izbris računa</h3><p class="mut">Izbrišemo vaš profil, vprašalnik, povratne informacije in načrte. Podatki o naročilih se zaradi zakonskih računovodskih obveznosti hranijo brez osebnih podatkov.</p>
+<form method="post" action="/profil/izbris" data-confirm="Ste prepričani? Tega ni mogoče razveljaviti."><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn danger">Izbriši moj račun</button></form>
+</div></section><%- include('footer') %>

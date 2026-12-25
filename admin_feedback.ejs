@@ -1,0 +1,7 @@
+<%- include('header') %><section class="sec"><div class="wrap"><a href="/admin">← Nazaj</a><h1 class="h1">Povratne informacije</h1>
+<% rows.forEach(f => { %><div class="box pre"><b><%= f.name %></b> (<%= f.email %>) · <%= f.created_at.toLocaleDateString('sl-SI') %> · <a href="/admin/nacrti/nov?user=<%= f.user_id %>">Nov načrt</a>
+Zahtevnost: <%= f.data.difficulty %>/5 · Opravljeno: <%= f.data.completed %>
+Počutje: <%= f.data.feeling %>
+Sprememba: <%= f.data.change %>
+Vaje: <%= f.data.exercises %>
+Obroki: <%= f.data.meals %></div><% }) %></div></section><%- include('footer') %>

@@ -1,0 +1,8 @@
+<%- include('header') %><section class="sec"><div class="wrap narrow"><a href="/racun">← Nazaj</a><h1 class="h1"><%= p.title %></h1>
+<div class="box pre"><%= p.content %></div>
+<% if (p.schedule) { %><h3>Tedenski urnik</h3><div class="box pre"><%= p.schedule %></div><% } %>
+<% if (Object.keys(groups).length) { %><h3>Nakupovalni seznam</h3>
+<% Object.entries(groups).forEach(([cat, items]) => { %><div class="box"><h4><%= cat %></h4>
+<% items.forEach(i => { %><form method="post" action="/racun/nakup/<%= i.id %>" class="shop"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="lnk <%= i.checked ? 'done' : '' %>"><%= i.checked ? '☑' : '☐' %> <%= i.name %></button></form><% }) %></div><% }) %><% } %>
+<p class="mut small">Načrt je splošne narave in ne nadomešča zdravniškega nasveta. Ob bolečini ali slabem počutju vadbo prekinite in se posvetujte z zdravnikom.</p>
+</div></section><%- include('footer') %>

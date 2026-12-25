@@ -1,0 +1,4 @@
+<%- include('header') %><section class="sec"><div class="wrap"><h1 class="h1">Administracija</h1>
+<div class="grid g4"><div class="box"><div class="price"><%= n.users %></div>Stranke</div><div class="box"><div class="price"><%= n.orders %></div>Naročila</div><div class="box"><div class="price"><%= n.paid %></div>Plačana</div><div class="box"><div class="price"><%= n.fb %></div>Povratne</div></div>
+<div class="row wrapr"><a class="btn ghost" href="/admin/uporabniki">Stranke</a><a class="btn ghost" href="/admin/narocila">Naročila</a><a class="btn ghost" href="/admin/paketi">Paketi in cene</a><a class="btn ghost" href="/admin/nacrti">Načrti</a><a class="btn ghost" href="/admin/povratne">Povratne informacije</a><a class="btn ghost" href="/admin/sporocila">Sporočila (<%= n.msgs %>)</a></div>
+</div></section><%- include('footer') %>

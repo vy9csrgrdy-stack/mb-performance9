@@ -1,0 +1,2 @@
+<%- include('header') %><section class="sec"><div class="wrap"><a href="/admin">← Nazaj</a><h1 class="h1">Stranke</h1><div class="tw"><table><tr><th>ID</th><th>Ime</th><th>E-naslov</th><th>Registracija</th><th></th></tr>
+<% rows.forEach(r => { %><tr><td><%= r.id %></td><td><%= r.name %></td><td><%= r.email %></td><td><%= r.created_at.toLocaleDateString('sl-SI') %></td><td><a href="/admin/uporabnik/<%= r.id %>">Odpri</a></td></tr><% }) %></table></div></div></section><%- include('footer') %>

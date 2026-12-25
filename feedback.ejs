@@ -1,0 +1,9 @@
+<%- include('header') %><section class="sec"><div class="wrap narrow"><h1 class="h1">Tedenska povratna informacija</h1>
+<form method="post" class="form"><input type="hidden" name="_csrf" value="<%= csrf %>">
+<label>Kako zahtevni so bili treningi? *<select name="difficulty" required><option value="">– izberite –</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>Ali ste opravili vse treninge? *<select name="completed" required><option value="">– izberite –</option><option>Da, vse</option><option>Večino</option><option>Nekaj</option><option>Nobenega</option></select></label>
+<label>Kako se počutite?<textarea name="feeling" rows="3" maxlength="1000"></textarea></label>
+<label>Kaj bi želeli spremeniti?<textarea name="change" rows="3" maxlength="1000"></textarea></label>
+<label>Želite drugačne vaje?<textarea name="exercises" rows="3" maxlength="1000"></textarea></label>
+<label>Želite spremembe pri obrokih?<textarea name="meals" rows="3" maxlength="1000"></textarea></label>
+<button class="btn">Pošlji</button></form></div></section><%- include('footer') %>

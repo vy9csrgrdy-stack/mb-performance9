@@ -1,0 +1,17 @@
+<%- include('header') %><section class="sec"><div class="wrap narrow legal"><h1 class="h1"><%= title %></h1>
+<div class="flash err">OSNUTEK: besedilo pred objavo obvezno preglejte z odvetnikom/pravnim svetovalcem in dopolnite označene podatke.</div>
+<p>Upravljavec: <%= cfg.company.name %>, <%= cfg.company.address %>, <%= cfg.company.taxId %>. Kontakt: <%= cfg.email %>, <%= cfg.phone %>.</p>
+<% if (page === 'zasebnost') { %>
+<h3>Katere podatke zbiramo</h3><p>Ime, e-naslov, geslo (shranjeno samo kot zgoščena vrednost), odgovore v vprašalniku (vključno s podatki o telesni pripravljenosti, zdravstvenih omejitvah in alergijah, ki so posebna vrsta osebnih podatkov), tedenske povratne informacije, podatke o naročilih in sporočila iz kontaktnega obrazca.</p>
+<h3>Nameni in pravne podlage</h3><p>Izvedba pogodbe (priprava načrta, naročilo), izrecno soglasje (podatki o zdravju), zakonska obveznost (računovodstvo), odgovor na vaše povpraševanje.</p>
+<h3>Obdelovalci</h3><p>Stripe (kartična plačila), ponudnik Flik plačil [DOPOLNITE], ponudnik gostovanja (Render) [DOPOLNITE lokacijo strežnikov], ponudnik e-pošte [DOPOLNITE].</p>
+<h3>Hramba</h3><p>Podatke računa in vprašalnika hranimo do izbrisa računa; podatke o naročilih za obdobje, ki ga zahteva zakon [DOPOLNITE].</p>
+<h3>Vaše pravice</h3><p>Dostop, popravek, izbris (v razdelku Moj profil), omejitev, prenosljivost, ugovor in preklic soglasja. Pritožbo lahko vložite pri Informacijskem pooblaščencu RS.</p>
+<% } else if (page === 'pogoji') { %>
+<h3>Storitev</h3><p>MB Performance ponuja digitalne trening programe in prehranske načrte, pripravljene na podlagi vprašalnika. Načrti so splošne narave in ne nadomeščajo zdravniškega nasveta.</p>
+<h3>Cene in plačilo</h3><p>Cene so prikazane na strani paketov v EUR [DOPOLNITE: DDV status]. Plačilo je mogoče s karticami Visa in Mastercard ter, ko bo aktivirano, s Flikom. Dostop do načrta se odpre po potrjenem plačilu in objavi načrta.</p>
+<h3>Odstop od pogodbe in vračila</h3><p>[DOPOLNITE: pravila o odstopu in vračilih za digitalno vsebino, ki se pripravi individualno – pravna presoja je obvezna.]</p>
+<h3>Odgovornost</h3><p>Vadbo izvajate na lastno odgovornost. Ob zdravstvenih težavah se pred začetkom posvetujte z zdravnikom. [DOPOLNITE]</p>
+<% } else { %>
+<p>Stran uporablja samo nujne piškotke: piškotek seje za prijavo in zaščito pred zlorabo. Ti piškotki ne zahtevajo soglasja. Piškotkov za analitiko ali oglaševanje ne uporabljamo. Če jih dodate, je potreben ustrezen obrazec za soglasje.</p>
+<% } %></div></section><%- include('footer') %>

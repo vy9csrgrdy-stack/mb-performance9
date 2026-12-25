@@ -1,0 +1,7 @@
+<%- include('header') %><section class="sec"><div class="wrap narrow"><h1 class="h1">Kontakt</h1>
+<p>Telefon: <a href="tel:<%= cfg.phone.replace(/\s/g,'') %>"><%= cfg.phone %></a><br>E-pošta: <a href="mailto:<%= cfg.email %>"><%= cfg.email %></a></p>
+<form method="post" class="form"><input type="hidden" name="_csrf" value="<%= csrf %>">
+<label>Ime<input name="name" required maxlength="100"></label><label>E-naslov<input type="email" name="email" required></label>
+<label>Sporočilo<textarea name="message" rows="5" required minlength="5" maxlength="3000"></textarea></label>
+<label class="chk"><input type="checkbox" name="consent" required> Strinjam se z obdelavo podatkov za namen odgovora (<a href="/zasebnost">zasebnost</a>).</label>
+<button class="btn">Pošlji</button></form></div></section><%- include('footer') %>

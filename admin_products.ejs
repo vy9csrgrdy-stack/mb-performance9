@@ -1,0 +1,9 @@
+<%- include('header') %><section class="sec"><div class="wrap"><a href="/admin">← Nazaj</a><h1 class="h1">Paketi in cene</h1>
+<% rows.forEach(p => { %><form method="post" action="/admin/paketi/<%= p.id %>" class="box form"><input type="hidden" name="_csrf" value="<%= csrf %>">
+<h4><%= p.code %> (<%= p.category %>)</h4>
+<label>Ime<input name="name" value="<%= p.name %>" required></label>
+<label>Cena (€)<input name="price" value="<%= (p.price_cents/100).toFixed(2) %>" required pattern="[0-9]+([.,][0-9]{1,2})?"></label>
+<label>Vsebina (ena vrstica = ena točka)<textarea name="features" rows="3"><%= (p.features||[]).join('\n') %></textarea></label>
+<label class="chk"><input type="checkbox" name="active" <%= p.active ? 'checked' : '' %>> Aktiven</label>
+<label class="chk"><input type="checkbox" name="featured" <%= p.featured ? 'checked' : '' %>> Priporočeno</label>
+<button class="btn sm">Shrani</button></form><% }) %></div></section><%- include('footer') %>

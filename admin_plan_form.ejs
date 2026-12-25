@@ -1,0 +1,13 @@
+<%- include('header') %><section class="sec"><div class="wrap narrow"><a href="/admin/nacrti">← Nazaj</a><h1 class="h1"><%= title %></h1>
+<form method="post" action="/admin/nacrti" class="form"><input type="hidden" name="_csrf" value="<%= csrf %>"><% if (plan) { %><input type="hidden" name="id" value="<%= plan.id %>"><% } %>
+<label>Stranka<select name="user_id" required><option value="">– izberite –</option><% users.forEach(u => { %><option value="<%= u.id %>" <%= u.id === uid ? 'selected' : '' %>><%= u.name %> (<%= u.email %>)</option><% }) %></select></label>
+<label>Plačano naročilo (neobvezno)<select name="order_id"><option value="">–</option><% orders.forEach(o => { %><option value="<%= o.id %>" <%= plan && plan.order_id === o.id ? 'selected' : '' %>>#<%= o.id %> <%= o.product_name %></option><% }) %></select></label>
+<label>Vrsta<select name="type"><option value="training" <%= plan && plan.type === 'training' ? 'selected' : '' %>>Trening</option><option value="nutrition" <%= plan && plan.type === 'nutrition' ? 'selected' : '' %>>Prehrana</option></select></label>
+<label>Naslov<input name="title" required value="<%= plan ? plan.title : '' %>"></label>
+<label>Vsebina (vaje, serije, ponovitve, odmori / obroki, sestavine, količine, priprava)<textarea name="content" rows="16"><%= plan ? plan.content : '' %></textarea></label>
+<label>Tedenski urnik (npr. "Ponedeljek: Trening A")<textarea name="schedule" rows="5"><%= plan ? plan.schedule : '' %></textarea></label>
+<label>Nakupovalni seznam – vrstice "Kategorija | Živilo" (Sadje, Zelenjava, Meso in ribe, Mlečni izdelki oz. alternative, Žita in testenine, Druga živila)<textarea name="shopping" rows="8"><%= shopping %></textarea></label>
+<label class="chk"><input type="checkbox" name="approved" <%= plan && plan.approved ? 'checked' : '' %>> Trener je načrt pregledal in potrdil – objavi stranki</label>
+<button class="btn">Shrani</button></form>
+<% if (plan) { %><form method="post" action="/admin/nacrti/<%= plan.id %>/izbris" data-confirm="Izbrišem načrt?"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn danger sm">Izbriši načrt</button></form><% } %>
+</div></section><%- include('footer') %>
